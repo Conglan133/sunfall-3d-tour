@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sunfall 71m² · Interactive 3D Home Walkthrough</title>
+    <script type="module" crossorigin src="./assets/index-CznPO6bC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Byt7WR6f.css">
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+
+    <!-- Opening Blueprint -> 3D Intro Overlay -->
+    <div id="intro-overlay">
+      <div class="intro-card">
+        <div class="intro-badge" data-i18n="introBadge">2D FLOOR PLAN → 3D PHOTOREAL WALKTHROUGH</div>
+        <svg class="intro-plan-svg" viewBox="0 0 240 185" width="230" height="178">
+          <rect x="8" y="8" width="224" height="169" fill="#faf8f5" stroke="#1d1d1f" stroke-width="2.5" />
+          <line x1="138" y1="8" x2="138" y2="177" stroke="#1d1d1f" stroke-width="1.8" />
+          <line x1="138" y1="98" x2="232" y2="98" stroke="#1d1d1f" stroke-width="1.8" />
+          <line x1="178" y1="98" x2="178" y2="177" stroke="#1d1d1f" stroke-width="1.8" />
+          <line x1="138" y1="115" x2="138" y2="140" stroke="#faf8f5" stroke-width="3.5" />
+          <line x1="138" y1="68" x2="138" y2="88" stroke="#faf8f5" stroke-width="3.5" />
+          <line x1="178" y1="125" x2="178" y2="144" stroke="#faf8f5" stroke-width="3.5" />
+          <text x="73" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="#1d1d1f">LIVING + KITCHEN</text>
+          <text x="73" y="102" text-anchor="middle" font-size="8.5" fill="#6e6e73">17'5" × 23'0" · 5.3 × 7.0 m</text>
+          <text x="185" y="52" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d1d1f">BEDROOM</text>
+          <text x="185" y="65" text-anchor="middle" font-size="8" fill="#6e6e73">12'6" × 12'10"</text>
+          <text x="158" y="140" text-anchor="middle" font-size="8.5" fill="#1d1d1f">ENTRY</text>
+          <text x="205" y="140" text-anchor="middle" font-size="8.5" fill="#1d1d1f">BATH</text>
+        </svg>
+        <h1 class="intro-title" data-i18n="introTitle">Sunfall Residence · 764 sq ft</h1>
+        <p class="intro-sub" data-i18n="introSub">Baked Cycles Raytraced Lighting · Real-Time Material Finishes · No App Needed</p>
+        <div id="loader-wrap">
+          <div class="loader-bar"><div id="loader-fill"></div></div>
+          <div id="loader-pct">Loading 3D Home 0%</div>
+        </div>
+        <button id="btn-enter-3d" class="enter-btn" data-i18n="enterBtn" disabled>Enter 3D Home →</button>
+      </div>
+    </div>
+
+    <!-- Top Apple-Style Frosted HUD -->
+    <header class="hud-top">
+      <div class="brand-pill">
+        <span class="dot"></span>
+        <span class="brand-name" data-i18n="brandName">Sunfall 764 sq ft</span>
+        <span class="sep">·</span>
+        <span id="room-badge">Living + Kitchen</span>
+      </div>
+
+      <!-- 3-Mode Architectural Switcher -->
+      <div class="mode-switch" id="mode-switch">
+        <button class="mode-btn active" data-mode="walk" data-i18n="modeWalk">Walk</button>
+        <button class="mode-btn" data-mode="dollhouse" data-i18n="modeDollhouse">Dollhouse</button>
+        <button class="mode-btn" data-mode="plan" data-i18n="modePlan">Floor Plan</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-rooms-toggle" class="pill-btn" data-i18n="btnDims">📐 Sizes</button>
+        <button id="btn-studio-toggle" class="pill-btn" data-i18n="btnStudio">🎨 Finishes</button>
+        <button id="btn-mood" class="pill-btn">☀️ Daylight</button>
+        <button id="btn-snap" class="pill-btn" data-i18n="btnSnap">📸 Photo</button>
+        <button id="btn-lang" class="pill-btn" title="Switch Language">中文</button>
+        <button id="btn-plan-toggle" class="pill-btn active" title="Toggle Minimap">🗺️</button>
+        <button id="btn-fullscreen" class="pill-btn" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <!-- Left Collapsible Room Dimensions List -->
+    <aside id="rooms-drawer" class="side-drawer left hidden">
+      <div class="drawer-head">
+        <span data-i18n="dimsHead">Room Dimensions</span>
+        <span class="drawer-sub">764 sq ft · 71.0 m²</span>
+      </div>
+      <div class="room-list" id="room-list"></div>
+    </aside>
+
+    <!-- Right Collapsible Apple-Style Material Configurator -->
+    <aside id="studio-drawer" class="side-drawer right hidden">
+      <div class="drawer-head">
+        <span data-i18n="studioHead">Live Finishes</span>
+        <span class="drawer-sub" data-i18n="studioSub">Real Shadows Kept</span>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch-label" data-i18n="lblWall">Wall Plaster Paint</div>
+        <div class="swatches" data-target="wall">
+          <button class="swatch active" data-color="#ffffff" style="--sw:#e5e1d8" title="Warm White"></button>
+          <button class="swatch" data-color="#f7ead6" style="--sw:#ead8be" title="Cream Almond"></button>
+          <button class="swatch" data-color="#dce4dc" style="--sw:#c3d0c3" title="Sage Mist"></button>
+          <button class="swatch" data-color="#dcdde0" style="--sw:#c7c9ce" title="Architectural Gray"></button>
+        </div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch-label" data-i18n="lblFloor">Hardwood Floor</div>
+        <div class="swatches" data-target="floor">
+          <button class="swatch active" data-color="#ffffff" style="--sw:#b8946e" title="Natural Oak"></button>
+          <button class="swatch" data-color="#f6efe6" style="--sw:#d7c4ab" title="Nordic Pale Oak"></button>
+          <button class="swatch" data-color="#7a5e4b" style="--sw:#5c4232" title="Smoked Walnut"></button>
+        </div>
+      </div>
+      <div class="swatch-group">
+        <div class="swatch-label" data-i18n="lblCab">Kitchen &amp; Wardrobe Cabinetry</div>
+        <div class="swatches" data-target="cabinet">
+          <button class="swatch active" data-color="#9e9b8b" style="--sw:#9e9b8b" title="Warm Greige"></button>
+          <button class="swatch" data-color="#d8d4cc" style="--sw:#d8d4cc" title="Matte Cream"></button>
+          <button class="swatch" data-color="#5a4332" style="--sw:#5a4332" title="Dark Walnut"></button>
+          <button class="swatch" data-color="#4e5d52" style="--sw:#4e5d52" title="Forest Sage"></button>
+        </div>
+      </div>
+      <button id="btn-reset-mats" class="reset-mat-btn" data-i18n="btnReset">Reset Finishes</button>
+    </aside>
+
+    <!-- First-time hint -->
+    <div id="hint-toast" data-i18n="hintToast">Drag to look around · WASD to walk · Click floor to move · Try "🎨 Finishes"</div>
+
+    <!-- Bottom Places Bar -->
+    <nav class="places-bar" id="places-bar">
+      <button class="place-btn active" data-room="living_kitchen">Living + Kitchen</button>
+      <button class="place-btn" data-room="bedroom">Bedroom</button>
+      <button class="place-btn" data-room="entry">Entry</button>
+      <button class="place-btn" data-room="bath">Bath</button>
+    </nav>
+
+    <!-- Interactive 2D Floor Plan Minimap -->
+    <aside id="minimap-panel" class="minimap-panel">
+      <div class="minimap-head">
+        <span data-i18n="miniHead">Floor Plan (Tap Room)</span>
+        <span class="north-tag">N ↑</span>
+      </div>
+      <canvas id="minimap-canvas" width="230" height="182"></canvas>
+    </aside>
+
+    <div id="snap-toast" data-i18n="snapToast">📸 HD Photo Saved</div>
+
+  </body>
+</html>
